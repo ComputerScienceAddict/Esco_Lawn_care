@@ -4,13 +4,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 
-const navLinks = [
+const navLinks: { href: string; label: string; isButton?: boolean }[] = [
   { href: "#about", label: "About" },
   { href: "#services", label: "Services" },
   { href: "#work", label: "Work" },
   { href: "#why-us", label: "Why Us" },
   { href: "#process", label: "Process" },
   { href: "#contact", label: "Contact" },
+  { href: "/quote", label: "Get a Quote", isButton: true },
 ];
 
 export default function Navbar() {
@@ -32,7 +33,7 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-10">
-        <Link href="#" className="transition-transform hover:scale-[1.02]">
+        <Link href="/" className="transition-transform hover:scale-[1.02]">
           <Image
             src="/esco-logo.png"
             alt="Esco Lawn Care and More"
@@ -43,16 +44,20 @@ export default function Navbar() {
           />
         </Link>
 
-        <ul className="hidden items-center gap-10 md:flex">
+        <ul className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className={`font-[family-name:var(--font-bebas)] text-sm tracking-[0.15em] transition-colors ${
-                  isScrolled
-                    ? "text-[#2c2c2c] hover:text-[#2d4a3e]"
-                    : "text-white hover:text-white/80"
-                }`}
+                className={
+                  link.isButton
+                    ? `rounded bg-white px-4 py-2 font-[family-name:var(--font-bebas)] text-sm tracking-[0.15em] text-[#2d4a3e] transition-opacity hover:opacity-90`
+                    : `font-[family-name:var(--font-bebas)] text-sm tracking-[0.15em] transition-colors ${
+                        isScrolled
+                          ? "text-[#2c2c2c] hover:text-[#2d4a3e]"
+                          : "text-white hover:text-white/80"
+                      }`
+                }
               >
                 {link.label.toUpperCase()}
               </Link>
@@ -112,7 +117,11 @@ export default function Navbar() {
                 <Link
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className="block py-3 font-[family-name:var(--font-bebas)] text-lg tracking-widest text-[#2c2c2c] hover:text-[#2d4a3e]"
+                  className={
+                    link.isButton
+                      ? "mt-4 block rounded bg-[#2d4a3e] px-4 py-3 text-center font-[family-name:var(--font-bebas)] text-lg tracking-widest text-white"
+                      : "block py-3 font-[family-name:var(--font-bebas)] text-lg tracking-widest text-[#2c2c2c] hover:text-[#2d4a3e]"
+                  }
                 >
                   {link.label.toUpperCase()}
                 </Link>

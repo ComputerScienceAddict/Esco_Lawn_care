@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Hero() {
   return (
@@ -32,7 +33,13 @@ export default function Hero() {
           LAWN CARE AND LANDSCAPING DONE RIGHT.
         </p>
 
-        <div className="mt-10 flex flex-col gap-3">
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+          <Link
+            href="/quote"
+            className="inline-block rounded bg-white px-8 py-4 font-[family-name:var(--font-bebas)] text-lg tracking-wide text-[#2d4a3e] transition-opacity hover:opacity-90"
+          >
+            GET A QUOTE
+          </Link>
           <a
             href="tel:469-919-2519"
             className="font-[family-name:var(--font-bebas)] text-2xl text-white transition-opacity hover:opacity-90 md:text-3xl"

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function ContactSection() {
   return (
     <section id="contact" className="border-t border-[#1a3a2e] bg-[#2d4a3e] py-16 md:py-24">
@@ -28,6 +30,12 @@ export default function ContactSection() {
             esco.lawncare2026@gmail.com
           </a>
         </div>
+        <Link
+          href="/quote"
+          className="mt-10 inline-block rounded bg-white px-8 py-4 font-[family-name:var(--font-bebas)] text-lg tracking-wide text-[#2d4a3e] transition-opacity hover:opacity-90"
+        >
+          GET A QUOTE
+        </Link>
       </div>
     </section>
   );

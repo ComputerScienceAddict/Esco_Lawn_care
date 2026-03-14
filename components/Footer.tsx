@@ -17,6 +17,9 @@ export default function Footer() {
           <Link href="#contact" className="font-[family-name:var(--font-bebas)] text-sm tracking-wide text-white/50 hover:text-white">
             CONTACT
           </Link>
+          <Link href="/quote" className="font-[family-name:var(--font-bebas)] text-sm tracking-wide text-white/50 hover:text-white">
+            GET A QUOTE
+          </Link>
         </nav>
         <p className="font-[family-name:var(--font-bebas)] text-xs tracking-wide text-white/30">
           © {new Date().getFullYear()}
